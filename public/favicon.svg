@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#F8F5EE" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#1E3A6E" stroke-width="2" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#1E3A6E"
+    font-family="Georgia, serif"
+    font-style="italic"
+    font-size="27"
+  >PP</text>
+  <circle cx="52" cy="14" r="3" fill="#9B7E46" />
+</svg>

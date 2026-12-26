@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #f8f5ee;
+    --paper2: #f1ece2;
+    --paper3: #e9e3d6;
+    --folio: #fdfcfa;
+    --ink: #161614;
+    --ink2: #4f4b44;
+    --surface: #6f6a60;
+    --line: #ddd8ce;
+    --line-strong: #bdb6a8;
+    --navy: #1e3a6e;
+    --navy-deep: #14284e;
+    --navy-mid: #284b8c;
+    --navy-wash: #edf1f8;
+    --brass: #9b7e46;
+    --night: #121824;
+    --night2: #192233;
+    --nline: #2c384e;
+    --nmuted: #9aa5b8;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.18 0 0 0 0 0.28 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 92px;
+  }
+
+  body {
+    background-color: var(--paper);
+    background-image: var(--grain);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+  }
+}
+
+/* Rock-solid high-contrast button styles (never white-on-white) */
+.btn-navy {
+  background-color: #1e3a6e;
+  color: #ffffff;
+  border: 1px solid #1e3a6e;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.btn-navy:hover {
+  background-color: #14284e;
+  border-color: #14284e;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(30, 58, 110, 0.45);
+}
+
+.btn-outline-navy {
+  background-color: #fdfcfa;
+  color: #1e3a6e;
+  border: 1px solid #1e3a6e;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.btn-outline-navy:hover {
+  background-color: #1e3a6e;
+  border-color: #1e3a6e;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(30, 58, 110, 0.35);
+}
+
+@layer utilities {
+  .mono-label {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-grid {
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 110, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 110, 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .ledger-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(248, 245, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 245, 238, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .folio-corners {
+    position: relative;
+  }
+  .folio-corners::before,
+  .folio-corners::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    transition: width 0.35s var(--ease), height 0.35s var(--ease);
+  }
+  .folio-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--navy);
+    border-left: 2px solid var(--navy);
+  }
+  .folio-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--brass);
+    border-right: 2px solid var(--brass);
+  }
+  .folio-corners:hover::before,
+  .folio-corners:hover::after {
+    width: 18px;
+    height: 18px;
+  }
+
+  .marquee-wrap:hover .ledger-marquee,
+  .marquee-wrap:hover .ledger-marquee-rev {
+    animation-play-state: paused;
+  }
+}
+
+/* Guaranteed smooth auto-running tech logo slider keyframes */
+@keyframes ledgerMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ledgerMarqueeRev {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ledger-marquee {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+  animation: ledgerMarquee 32s linear infinite;
+}
+
+.ledger-marquee-rev {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+  animation: ledgerMarqueeRev 36s linear infinite;
+}
+
+/* Persistent folio blueprint guidelines */
+.vlines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  max-width: 1340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.vlines span {
+  border-left: 1px solid rgba(30, 58, 110, 0.05);
+}
+.vlines span:last-child {
+  border-right: 1px solid rgba(30, 58, 110, 0.05);
+}
+@media (max-width: 768px) {
+  .vlines {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Interactive footer spotlight wordmark */
+@property --mx {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.ftr-mark {
+  --mx: 50%;
+  --my: 50%;
+  --r: 0px;
+  cursor: crosshair;
+  user-select: none;
+  transition: --r 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.ftr-mark.is-active {
+  --r: clamp(130px, 16vw, 280px);
+}
+.ftr-mark-ink {
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--mx) var(--my),
+    #000 94%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  .ftr-mark {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  .blueprint-cursor {
+    display: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy);
+}
