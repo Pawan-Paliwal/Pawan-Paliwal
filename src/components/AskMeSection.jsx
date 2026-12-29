@@ -39,7 +39,7 @@ function HighlightedText({ text, terms }) {
   );
 }
 
-export default function AskMeSection() {
+export default function AskMeSection({ compact = false }) {
   const [input, setInput] = useState('');
   const [result, setResult] = useState(() => ({
     ...askPortfolioRag('Explain the Indlay backend architecture'),
@@ -99,21 +99,27 @@ export default function AskMeSection() {
   return (
     <section
       id="ask"
-      className="relative mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-12 py-12 sm:py-14 lg:py-16"
+      className={
+        compact
+          ? 'relative h-full'
+          : 'relative mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-12 py-12 sm:py-14 lg:py-16'
+      }
     >
-      <SectionHeader
-        index="03B"
-        label="AI & Retrieval Demo"
-        title="Ask Me Anything &"
-        italicWord="Mini RAG"
-        meta={`${KNOWLEDGE_COUNT} Indexed Chunks`}
-      />
+      {!compact && (
+        <SectionHeader
+          index="03B"
+          label="AI & Retrieval Demo"
+          title="Ask Me Anything &"
+          italicWord="Mini RAG"
+          meta={`${KNOWLEDGE_COUNT} Indexed Chunks`}
+        />
+      )}
 
-      <Reveal className="folio-corners border border-[#DDD8CE] bg-[#FDFCFA] shadow-[0_20px_50px_-24px_rgba(30,58,110,0.14)] overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-3.5 border-b border-[#DDD8CE] bg-[#121824] text-[#F8F5EE]">
+      <Reveal className="folio-corners h-full border border-[#DDD8CE] bg-[#FDFCFA] shadow-[0_20px_50px_-24px_rgba(30,58,110,0.14)] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[#DDD8CE] bg-[#121824] text-[#F8F5EE]">
           <div className="flex items-center gap-2.5 mono-label text-[10px]">
             <Sparkles className="h-3.5 w-3.5 text-[#D4B578]" aria-hidden="true" />
-            <span>TF-IDF RETRIEVAL + LIVE LLM GENERATION (/API/ASK)</span>
+            <span>{compact ? 'ASK ME ANYTHING · MINI RAG' : 'TF-IDF RETRIEVAL + LIVE LLM GENERATION (/API/ASK)'}</span>
           </div>
           <span
             className={`mono-label text-[9.5px] px-2 py-0.5 border ${
@@ -126,8 +132,8 @@ export default function AskMeSection() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-[#DDD8CE] flex flex-col justify-between gap-6">
+        <div className={compact ? 'grid grid-cols-1' : 'grid grid-cols-1 lg:grid-cols-12'}>
+          <div className={`${compact ? 'p-3.5 sm:p-4' : 'lg:col-span-6 p-6 sm:p-7 border-b lg:border-b-0 lg:border-r'} border-[#DDD8CE] flex flex-col justify-between gap-4`}>
             <div>
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
                 <label htmlFor="rag-search-input" className="sr-only">
@@ -138,30 +144,30 @@ export default function AskMeSection() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about projects, APIs, databases, Go, AWS, contact..."
-                  className="flex-1 border border-[#BDB6A8] bg-[#F8F5EE] px-4 py-3 text-sm text-[#161614] placeholder:text-[#6F6A60] focus:border-[#1E3A6E] focus:outline-none"
+                  placeholder={compact ? 'Ask about Pawan’s projects, skills, or experience...' : 'Ask about projects, APIs, databases, Go, AWS, contact...'}
+                  className={`min-w-0 flex-1 border border-[#BDB6A8] bg-[#F8F5EE] px-3 ${compact ? 'py-2 text-xs' : 'py-3 text-sm'} text-[#161614] placeholder:text-[#6F6A60] focus:border-[#1E3A6E] focus:outline-none`}
                 />
                 <button
                   type="submit"
                   disabled={stage === 'retrieving'}
-                  className="btn-navy inline-flex items-center justify-center gap-2 px-5 py-3 mono-label text-[10.5px] shrink-0 disabled:opacity-60"
+                  className={`btn-navy inline-flex items-center justify-center gap-2 px-4 ${compact ? 'py-2 text-[9px]' : 'py-3 text-[10.5px]'} mono-label shrink-0 disabled:opacity-60`}
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{stage === 'retrieving' ? 'Thinking' : 'Ask'}</span>
                 </button>
               </form>
 
-              <div className="mt-4">
+              <div className={compact ? 'mt-2.5' : 'mt-4'}>
                 <p className="mono-label text-[9.5px] text-[#6F6A60] mb-2">
                   Try a recruiter question
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {SUGGESTED_QUESTIONS.map((q) => (
+                  {SUGGESTED_QUESTIONS.slice(0, compact ? 2 : undefined).map((q) => (
                     <button
                       key={q}
                       type="button"
                       onClick={() => runSearch(q)}
-                      className="border border-[#DDD8CE] bg-[#F8F5EE] px-2.5 py-1.5 text-[11.5px] text-[#4F4B44] hover:border-[#1E3A6E] hover:bg-[#EDF1F8] hover:text-[#1E3A6E] transition-colors text-left"
+                      className={`border border-[#DDD8CE] bg-[#F8F5EE] ${compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1.5 text-[11.5px]'} text-[#4F4B44] hover:border-[#1E3A6E] hover:bg-[#EDF1F8] hover:text-[#1E3A6E] transition-colors text-left`}
                     >
                       {q}
                     </button>
@@ -169,7 +175,7 @@ export default function AskMeSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#DDD8CE]">
+              <div className={`${compact ? 'mt-3 pt-3' : 'mt-5 pt-4'} border-t border-[#DDD8CE]`}>
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className="mono-label text-[10px] text-[#9B7E46] font-semibold">
                     {isLive ? 'AI-Generated Grounded Answer' : 'Grounded Answer'}
@@ -186,14 +192,14 @@ export default function AskMeSection() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.24 }}
-                  className="border-l-2 border-[#1E3A6E] bg-[#F8F5EE] p-4"
+                  className={`border-l-2 border-[#1E3A6E] bg-[#F8F5EE] ${compact ? 'p-3' : 'p-4'}`}
                 >
                   {stage === 'retrieving' ? (
                     <p className="mono-label text-[10.5px] text-[#1E3A6E] animate-pulse">
                       Retrieving top chunks → generating grounded AI answer...
                     </p>
                   ) : (
-                    <p className="text-sm sm:text-[15px] leading-[1.68] text-[#161614]">
+                    <p className={`${compact ? 'line-clamp-2 text-xs' : 'text-sm sm:text-[15px]'} leading-[1.6] text-[#161614]`}>
                       <HighlightedText
                         text={result.answer}
                         terms={result.matchedTerms}
@@ -204,22 +210,52 @@ export default function AskMeSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DDD8CE] mono-label text-[9.5px] text-[#6F6A60]">
+            <div className={`flex flex-wrap items-center justify-between gap-2 ${compact ? 'pt-2 text-[8px]' : 'pt-3 text-[9.5px]'} border-t border-[#DDD8CE] mono-label text-[#6F6A60]`}>
               <span className="inline-flex items-center gap-1.5">
                 <Database className="h-3.5 w-3.5 text-[#1E3A6E]" aria-hidden="true" />
                 {isLive
                   ? 'Connected securely via /api/ask'
                   : 'Add GEMINI_API_KEY in .env to enable live LLM'}
               </span>
-              <span>Gemini · Groq · OpenAI · Claude</span>
+              {!compact && <span>Gemini · Groq · OpenAI · Claude</span>}
             </div>
           </div>
 
-          <div className="lg:col-span-6 p-6 sm:p-7 bg-[#F8F5EE]/75">
+          <div className={`${compact ? 'px-4 pb-4 sm:px-5 sm:pb-5' : 'lg:col-span-6 p-6 sm:p-7'} bg-[#F8F5EE]/75`}>
+            {compact ? (
+              <details className="border-t border-[#DDD8CE] pt-3">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-2 mono-label text-[9px] text-[#1E3A6E] font-semibold">
+                  <span className="inline-flex items-center gap-2">
+                    <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
+                    Retrieved source matches ({result.sources.length})
+                  </span>
+                  <span className="text-[#6F6A60]">Expand</span>
+                </summary>
+                <div className="mt-3 space-y-2">
+                  {result.sources.map((src, idx) => (
+                    <div key={src.id} className="border border-[#DDD8CE] bg-[#FDFCFA] p-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="mono-label text-[9px] text-[#9B7E46]">
+                          #{idx + 1} · {src.source}
+                        </span>
+                        <span className="mono-label text-[9px] text-[#1E3A6E]">
+                          {src.score.toFixed(2)}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-display text-base text-[#161614]">{src.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#4F4B44] line-clamp-3">
+                        <HighlightedText text={src.text} terms={src.matchedTerms} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            ) : (
+            <div>
             <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#DDD8CE]">
               <span className="mono-label text-[10px] text-[#1E3A6E] font-semibold inline-flex items-center gap-2">
                 <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
-                Retrieved Source Chunks (Top 3)
+                Retrieved Sources (Top {compact ? 2 : 3})
               </span>
               <span className="mono-label text-[9.5px] text-[#6F6A60]">
                 Similarity Score
@@ -240,14 +276,14 @@ export default function AskMeSection() {
                     initial={{ opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.25, delay: idx * 0.06 }}
-                    className="border border-[#DDD8CE] bg-[#FDFCFA] p-4 hover:border-[#1E3A6E] transition-colors"
+                    className={`border border-[#DDD8CE] bg-[#FDFCFA] ${compact ? 'p-3' : 'p-4'} hover:border-[#1E3A6E] transition-colors`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <span className="mono-label text-[9.5px] text-[#9B7E46] font-medium">
                           #{idx + 1} · {src.source}
                         </span>
-                        <h4 className="font-display text-xl leading-tight text-[#161614] mt-0.5">
+                        <h4 className={`font-display ${compact ? 'text-lg' : 'text-xl'} leading-tight text-[#161614] mt-0.5`}>
                           {src.title}
                         </h4>
                       </div>
@@ -265,7 +301,7 @@ export default function AskMeSection() {
                       />
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed text-[#4F4B44]">
+                    <p className={`${compact ? 'mt-2 line-clamp-3' : 'mt-3'} text-xs leading-relaxed text-[#4F4B44]`}>
                       <HighlightedText
                         text={src.text}
                         terms={src.matchedTerms}
@@ -286,6 +322,8 @@ export default function AskMeSection() {
                   </motion.div>
                 ))}
               </div>
+            )}
+            </div>
             )}
           </div>
         </div>

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Cloud,
@@ -11,7 +10,6 @@ import {
 } from 'lucide-react';
 import { specialistServices } from '../data/portfolio.js';
 import SectionHeader from './SectionHeader.jsx';
-import TechMarquee from './TechMarquee.jsx';
 import TechLogo from './TechLogo.jsx';
 
 const SERVICE_ICONS = {
@@ -60,12 +58,7 @@ function ServiceCard({ svc }) {
   };
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+    <article
       whileHover={{ y: -5 }}
       onMouseMove={onMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
@@ -168,7 +161,7 @@ function ServiceCard({ svc }) {
           </span>
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -191,8 +184,6 @@ export default function SpecialistServices() {
           meta={`${String(specialistServices.length).padStart(2, '0')} Disciplines`}
         />
       </div>
-
-      <TechMarquee />
 
       <div className="mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-12 pt-8">
         <div
@@ -221,16 +212,11 @@ export default function SpecialistServices() {
           })}
         </div>
 
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleServices.map((svc) => (
               <ServiceCard key={svc.id} svc={svc} />
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

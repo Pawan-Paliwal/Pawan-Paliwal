@@ -12,7 +12,9 @@ export const site = {
   edition: '2026 Edition',
   tagline: 'Software systems engineered with quiet precision.',
   summary:
-    'Software Engineer with 2+ years of experience building robust, scalable web applications, LMS platforms, microservices, and REST APIs using Node.js, Next.js, Express.js, React.js, TypeScript, MySQL, and MongoDB.',
+    'Full Stack Developer with 2+ years of experience building robust, scalable web applications using React.js, Next.js, Node.js, Express.js, TypeScript, and MongoDB. Skilled in end-to-end development, microservices, secure REST APIs, JWT authentication, system design, CI/CD, and cloud deployments on AWS, Vercel, and Render.',
+  summaryDetails:
+    'Experienced in database optimization, performance enhancement, and developing maintainable solutions that deliver reliable, high-quality user experiences.',
   resumeUrl: '/pawan-paliwal-resume.pdf',
   resumeFileName: 'Pawan-Paliwal-Resume.pdf',
   contact: {

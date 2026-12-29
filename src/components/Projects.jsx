@@ -16,9 +16,8 @@ export default function Projects() {
       <SectionHeader
         index="03"
         label="Selected Projects"
-        title="Featured"
-        italicWord="Plates"
-        meta={`0${featuredProjects.length} Plates + 0${additionalProjects.length} Archive`}
+        title="Browse"
+        italicWord="Projects"
       />
 
       <div className="space-y-8 lg:space-y-9">

@@ -107,7 +107,7 @@ function buildKnowledgeChunks() {
     category: 'PROFILE',
     source: 'Resume · Summary',
     title: `${site.name} — ${site.role}`,
-    text: `${site.summary} Key metrics: ${metrics
+    text: `${site.summary} ${site.summaryDetails} Key metrics: ${metrics
       .map((m) => `${m.value} ${m.label}`)
       .join(', ')}.`,
   });

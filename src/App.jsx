@@ -9,7 +9,6 @@ import EngineeringShowcase from './components/EngineeringShowcase.jsx';
 import About from './components/About.jsx';
 import SpecialistServices from './components/SpecialistServices.jsx';
 import Projects from './components/Projects.jsx';
-import AskMeSection from './components/AskMeSection.jsx';
 import AskDrawer from './components/AskDrawer.jsx';
 import Experience from './components/Experience.jsx';
 import Education from './components/Education.jsx';
@@ -46,7 +45,6 @@ export default function App() {
           <About />
           <SpecialistServices />
           <Projects />
-          <AskMeSection />
           <Experience />
           <Education />
           <Contact />

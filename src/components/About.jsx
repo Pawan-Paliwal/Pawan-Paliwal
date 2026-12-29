@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { about } from '../data/portfolio.js';
 import SectionHeader from './SectionHeader.jsx';
-import SignalExplorer from './SignalExplorer.jsx';
+import AskMeSection from './AskMeSection.jsx';
 import { Reveal } from './Reveal.jsx';
 
 export default function About() {
@@ -16,10 +16,9 @@ export default function About() {
         label="About"
         title="Executive"
         italicWord="Summary"
-        meta="Profile & Signal"
       />
 
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-center">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
         <Reveal className="lg:col-span-6">
           <h3 className="font-display text-3xl sm:text-4xl md:text-[42px] leading-[1.08] text-[#161614] mb-5">
             Technology is the starting point.{' '}
@@ -63,7 +62,7 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-6">
-          <SignalExplorer />
+          <AskMeSection compact />
         </Reveal>
       </div>
     </section>
