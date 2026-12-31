@@ -68,7 +68,7 @@ export default function BootLoader({ onComplete }) {
                 transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               >
                 Pawan{' '}
-                <span className="italic text-[#1E3A6E]">Paliwal</span>
+                <span className="text-[#1E3A6E]">Paliwal</span>
                 <span className="text-[#9B7E46]">.</span>
               </motion.span>
             </h1>

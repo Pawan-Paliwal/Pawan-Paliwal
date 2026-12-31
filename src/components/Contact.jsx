@@ -44,7 +44,7 @@ export default function Contact() {
         <Reveal className="lg:col-span-5">
           <h3 className="font-display text-4xl sm:text-5xl leading-[1.02] text-[#161614]">
             Let&apos;s build something{' '}
-            <span className="italic text-[#1E3A6E]">dependable</span>.
+            <span className="text-[#1E3A6E]">dependable</span>.
           </h3>
           <p className="mt-5 text-[15.5px] leading-relaxed text-[#4F4B44] max-w-[44ch]">
             Reach out directly by email, phone, or GitHub for software

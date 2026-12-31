@@ -65,7 +65,7 @@ export default function Projects() {
                     aria-hidden="true"
                   />
                 </a>
-                <p className="mt-1 font-display italic text-sm text-[#6F6A60]">
+                <p className="mt-1 font-display text-sm text-[#6F6A60]">
                   {item.type}
                 </p>
               </div>

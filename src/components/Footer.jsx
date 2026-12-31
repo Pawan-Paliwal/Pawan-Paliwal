@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-12 pt-12 pb-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between pb-10 border-b border-[#2c384e]">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center border border-[#D4B578]/70 bg-[#192233] font-display italic text-lg text-[#F8F5EE]">
+            <span className="inline-flex h-9 w-9 items-center justify-center border border-[#D4B578]/70 bg-[#192233] font-display text-lg text-[#F8F5EE]">
               {site.monogram}
             </span>
             <div>
@@ -95,8 +95,8 @@ export default function Footer() {
               fill="none"
               stroke="rgba(248,245,238,0.45)"
               strokeWidth="1.2"
-              fontFamily="'Instrument Serif', Georgia, serif"
-              fontStyle="italic"
+              fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              fontStyle="normal"
               fontSize="168"
               letterSpacing="-1"
             >
@@ -115,8 +115,8 @@ export default function Footer() {
               fill="rgba(212,181,120,0.18)"
               stroke="#D4B578"
               strokeWidth="2.2"
-              fontFamily="'Instrument Serif', Georgia, serif"
-              fontStyle="italic"
+              fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              fontStyle="normal"
               fontSize="168"
               letterSpacing="-1"
             >

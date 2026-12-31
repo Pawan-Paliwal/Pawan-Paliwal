@@ -22,7 +22,7 @@ export default function About() {
         <Reveal className="lg:col-span-6">
           <h3 className="font-display text-3xl sm:text-4xl md:text-[42px] leading-[1.08] text-[#161614] mb-5">
             Technology is the starting point.{' '}
-            <span className="italic text-[#1E3A6E]">
+            <span className="text-[#1E3A6E]">
               Dependable engineering is the point.
             </span>
           </h3>

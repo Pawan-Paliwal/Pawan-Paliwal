@@ -50,7 +50,7 @@ export default function ProjectPlate({ project, delay = 0 }) {
                 PLATE {project.plate}
               </span>
               <span aria-hidden="true" className="hidden sm:inline h-3 w-px bg-[#BDB6A8]" />
-              <span className="hidden sm:inline font-display italic text-[15px] text-[#4F4B44]">
+              <span className="hidden sm:inline font-display text-[15px] text-[#4F4B44]">
                 {project.type}
               </span>
             </div>
@@ -95,7 +95,7 @@ export default function ProjectPlate({ project, delay = 0 }) {
                 <h3 className="font-display text-4xl sm:text-[42px] leading-[0.98] text-[#161614]">
                   {project.title}
                 </h3>
-                <p className="mt-1 sm:hidden font-display italic text-sm text-[#9B7E46]">
+                <p className="mt-1 sm:hidden font-display text-sm text-[#9B7E46]">
                   {project.type}
                 </p>
 
@@ -162,7 +162,7 @@ export default function ProjectPlate({ project, delay = 0 }) {
                   )}
                 </div>
 
-                <span className="hidden sm:inline font-display italic text-xl text-[#1E3A6E]">
+                <span className="hidden sm:inline font-display text-xl text-[#1E3A6E]">
                   {project.plate}
                 </span>
               </div>

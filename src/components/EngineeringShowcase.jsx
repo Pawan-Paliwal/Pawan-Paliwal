@@ -161,12 +161,12 @@ export default function EngineeringShowcase() {
                   SYSTEM FLOW · FOLIO 00
                 </p>
                 <h2 className="font-display text-3xl leading-tight text-[#161614] mt-1">
-                  Backend <span className="italic text-[#1E3A6E]">Architecture</span>
+                  Backend <span className="text-[#1E3A6E]">Architecture</span>
                 </h2>
               </div>
               <div className="text-right shrink-0">
                 <p className="mono-label text-[10px] text-[#6F6A60]">TOPOLOGY</p>
-                <p className="font-display italic text-lg text-[#1E3A6E]">
+                <p className="font-display text-lg text-[#1E3A6E]">
                   Interactive Flow
                 </p>
               </div>
@@ -187,7 +187,7 @@ export default function EngineeringShowcase() {
                   OPEN SOURCE &amp; ACHIEVEMENTS
                 </p>
                 <h2 className="font-display text-3xl leading-tight text-[#161614] mt-1">
-                  Contribution <span className="italic text-[#1E3A6E]">Graph</span>
+                  Contribution <span className="text-[#1E3A6E]">Graph</span>
                 </h2>
               </div>
               <a

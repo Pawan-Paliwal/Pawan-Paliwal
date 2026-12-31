@@ -95,7 +95,7 @@ function ServiceCard({ svc }) {
             </span>
           </div>
         </div>
-        <span className="font-display italic text-[28px] leading-none text-[#1E3A6E]/45 group-hover:text-[#1E3A6E] transition-colors tabular-nums">
+        <span className="font-display text-[28px] leading-none text-[#1E3A6E]/45 group-hover:text-[#1E3A6E] transition-colors tabular-nums">
           {svc.index}/06
         </span>
       </div>

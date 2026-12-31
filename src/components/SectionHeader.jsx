@@ -25,7 +25,7 @@ export default function SectionHeader({ index, label, title, italicWord, meta })
               {italicWord && (
                 <>
                   {' '}
-                  <span className="italic text-[#1E3A6E]">{italicWord}</span>
+                  <span className="text-[#1E3A6E]">{italicWord}</span>
                 </>
               )}
             </motion.h2>

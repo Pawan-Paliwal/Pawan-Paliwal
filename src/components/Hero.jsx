@@ -51,13 +51,13 @@ export default function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 0.8, delay: 0.14, ease: EASE }}
                 >
-                  Pawan <span className="italic text-[#1E3A6E]">Paliwal</span>
+                  Pawan <span className="text-[#1E3A6E]">Paliwal</span>
                   <span className="text-[#9B7E46]">.</span>
                 </motion.span>
               </span>
               {/* <span className="block overflow-hidden mt-2">
                 <motion.span
-                  className="block text-[clamp(1.9rem,4vw,3.3rem)] leading-[1.06] text-[#1E3A6E] italic"
+                  className="block text-[clamp(1.9rem,4vw,3.3rem)] leading-[1.06] text-[#1E3A6E]"
                   initial={{ y: '105%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.8, delay: 0.26, ease: EASE }}
